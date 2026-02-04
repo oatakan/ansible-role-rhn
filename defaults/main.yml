@@ -7,6 +7,13 @@ rhn_auto_attach: false
 
 rhn_offline: false
 
+rhn_satellite: false
+# When enabling rhn_satellite, set additional variables passed to community.general.redhat_subscription:
+# rhn_satellite_hostname: ""         # Satellite server hostname
+# rhn_satellite_activation_key: ""   # Activation key
+# rhn_satellite_org_id: ""           # Organization ID
+# rhn_satellite_certificate_rpm_url: "https://{{ rhn_satellite_hostname }}/pub/katello-ca-consumer-latest.noarch.rpm"  # (optional) URL of server CA RPM to install
+
 rhn_token_api_url: https://sso.redhat.com/auth/realms/redhat-external/protocol/openid-connect/token
 rhn_sub_list_url: https://api.access.redhat.com/management/v1/subscriptions
 

@@ -9,13 +9,19 @@
     - name: rhn (2.9)
       ansible.builtin.include_tasks: rhn_29.yml
       when: ansible_version.full is version('2.10', '<')
-  when: not rhn_offline | bool
+  when: not rhn_offline | bool and not rhn_satellite | bool
 
 - name: include offline repos
   ansible.builtin.include_tasks: rhn_offline.yml
   when:
     - rhn_offline | bool
     - rhn_repo_base_url is defined
+
+- name: include satellite subscription tasks
+  ansible.builtin.include_tasks: rhn_satellite.yml
+  when:
+    - rhn_satellite | bool
+    - rhn_satellite_hostname is defined
 
 - name: include ntp tasks
   ansible.builtin.include_tasks: ntp.yml

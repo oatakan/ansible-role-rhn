@@ -1,0 +1,15 @@
+---
+
+- name: install Satellite Certificate rpm
+  ansible.builtin.dnf:
+    name: "{{ rhn_satellite_certificate_rpm_url }}"
+    state: present
+    validate_certs: false
+    disable_gpg_check: true
+  when: rhn_satellite_certificate_rpm_url is defined
+
+- name: register to Red Hat Satellite
+  community.general.redhat_subscription:
+    server_hostname: "{{ rhn_satellite_hostname }}"
+    activationkey: "{{ rhn_satellite_activation_key }}"
+    org_id: "{{ rhn_satellite_org_id }}"
